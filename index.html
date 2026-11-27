@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="上海大学 899 半导体物理一年学习计划与进度仪表盘">
+  <title>899 半导体物理 · 一年学习仪表盘</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">上海大学 899 · 52 周学习系统</p>
+        <h1>把半导体物理学成一条完整的因果链</h1>
+        <p class="hero-lead">每周只追踪四件事：能否解释、能否推导、能否画图、能否做题。日期和进度均保存在当前浏览器。</p>
+      </div>
+      <div class="date-controls" aria-label="计划日期设置">
+        <label>
+          <span>计划开始</span>
+          <input id="startDate" class="date-input" type="date">
+        </label>
+        <label>
+          <span>预计考试</span>
+          <input id="examDate" class="date-input" type="date">
+        </label>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="学习仪表盘页面">
+      <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview" data-panel="overview">总览</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-weeks" id="tab-weeks" data-panel="weeks">52 周计划</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-chapters" id="tab-chapters" data-panel="chapters">章节掌握度</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-review" id="tab-review" data-panel="review">复盘工作台</button>
+    </nav>
+
+    <main>
+      <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="metric-grid" id="metrics" aria-live="polite"></div>
+
+        <div class="overview-grid">
+          <section class="surface current-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">现在做什么</p>
+                <h2 id="currentWeekTitle">载入中</h2>
+              </div>
+              <span class="status-chip" id="currentWeekStatus">—</span>
+            </div>
+            <p class="current-objective" id="currentObjective"></p>
+            <div class="next-action" id="nextAction"></div>
+            <dl class="week-facts" id="currentWeekFacts"></dl>
+          </section>
+
+          <section class="surface rhythm-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">默认周节奏</p>
+                <h2>一周如何闭环</h2>
+              </div>
+            </div>
+            <ol class="week-rhythm">
+              <li><span>一 / 二</span><strong>概念与推导</strong><small>闭卷复述并写适用条件</small></li>
+              <li><span>三 / 四</span><strong>计算与错题</strong><small>先判题型，再统一单位</small></li>
+              <li><span>五</span><strong>教材习题</strong><small>完成本章对应练习</small></li>
+              <li><span>六</span><strong>画图与简答</strong><small>每张图写 2—3 行结论</small></li>
+              <li><span>日</span><strong>周测与修补</strong><small>只复盘本周失分点</small></li>
+            </ol>
+          </section>
+        </div>
+
+        <section class="surface">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">全年路线</p>
+              <h2>计划进度与实际完成</h2>
+            </div>
+            <p class="section-note">计划进度按日期计算，实际完成按任务勾选计算。</p>
+          </div>
+          <div class="phase-progress" id="phaseProgress"></div>
+        </section>
+
+        <section class="surface">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">课程骨架</p>
+              <h2>知识依赖路线</h2>
+            </div>
+          </div>
+          <div class="knowledge-path" aria-label="899 半导体物理知识依赖路线">
+            <div class="path-node"><span>01</span><strong>结构与能带</strong><small>1—2 章</small></div>
+            <div class="path-arrow" aria-hidden="true">→</div>
+            <div class="path-node"><span>02</span><strong>统计与数量</strong><small>3 章</small></div>
+            <div class="path-arrow" aria-hidden="true">→</div>
+            <div class="path-node"><span>03</span><strong>输运与非平衡</strong><small>4—5 章</small></div>
+            <div class="path-arrow" aria-hidden="true">→</div>
+            <div class="path-node"><span>04</span><strong>结与界面</strong><small>6—9 章</small></div>
+            <div class="path-arrow" aria-hidden="true">→</div>
+            <div class="path-node"><span>05</span><strong>外场与无序</strong><small>10—13 章</small></div>
+          </div>
+        </section>
+
+        <section class="surface buffer-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">考前缓冲</p>
+              <h2>最后 21 天只做四类动作</h2>
+            </div>
+          </div>
+          <div class="buffer-grid">
+            <div><span>01</span><strong>公式条件卡</strong><p>公式、适用条件、单位三列默写。</p></div>
+            <div><span>02</span><strong>八张核心图</strong><p>限时绘制，标全能带、耗尽区和关键电压。</p></div>
+            <div><span>03</span><strong>错题重做</strong><p>按符号、单位、条件、图形四类归因。</p></div>
+            <div><span>04</span><strong>整卷节奏</strong><p>180 分钟模拟，固定答题顺序与检查时间。</p></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-weeks" role="tabpanel" aria-labelledby="tab-weeks" hidden>
+        <div class="section-heading wide-heading">
+          <div>
+            <p class="eyebrow">每周执行表</p>
+            <h2>勾选任务，记录实际学时与自评</h2>
+          </div>
+          <div class="legend" aria-label="任务类别说明">
+            <span class="type-dot concept"></span>概念
+            <span class="type-dot formula"></span>公式
+            <span class="type-dot practice"></span>练习
+            <span class="type-dot output"></span>输出
+          </div>
+        </div>
+        <div class="filter-row" id="weekFilters" role="group" aria-label="按阶段筛选周计划"></div>
+        <div class="week-toolbar">
+          <p id="weekSummary" aria-live="polite"></p>
+          <button class="text-button" type="button" id="expandAllWeeks">展开全部</button>
+        </div>
+        <div class="week-list" id="weekList"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
+        <div class="section-heading wide-heading">
+          <div>
+            <p class="eyebrow">13 章掌握度</p>
+            <h2>每章必须留下四种证据</h2>
+          </div>
+          <p class="section-note">掌握度来自勾选：概念复述、公式条件、核心图、闭卷练习。</p>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+
+        <section class="surface drawing-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">固定输出</p>
+              <h2>八张必画图</h2>
+            </div>
+            <span class="status-chip" id="drawingProgress">0 / 8</span>
+          </div>
+          <div class="checklist-grid" id="drawingChecklist"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+        <div class="section-heading wide-heading">
+          <div>
+            <p class="eyebrow">每周复盘</p>
+            <h2>不记录感受，只记录证据</h2>
+          </div>
+          <p class="section-note" id="reviewProgress"></p>
+        </div>
+
+        <div class="review-grid">
+          <section class="surface">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">输出检查</p>
+                <h2>每周固定交付物</h2>
+              </div>
+            </div>
+            <div class="checklist-stack" id="reviewChecklist"></div>
+          </section>
+
+          <section class="surface">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">错因分类</p>
+                <h2>本周最需要修补什么</h2>
+              </div>
+            </div>
+            <fieldset class="reason-group" id="reasonGroup">
+              <legend class="sr-only">错因分类</legend>
+              <label><input type="checkbox" value="概念混淆"> 概念混淆</label>
+              <label><input type="checkbox" value="公式条件"> 公式适用条件</label>
+              <label><input type="checkbox" value="符号方向"> 正负号与方向</label>
+              <label><input type="checkbox" value="单位换算"> 单位换算</label>
+              <label><input type="checkbox" value="画图遗漏"> 画图遗漏</label>
+              <label><input type="checkbox" value="运算错误"> 运算错误</label>
+            </fieldset>
+          </section>
+        </div>
+
+        <section class="surface log-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">长期日志</p>
+              <h2>本周结论与下周动作</h2>
+            </div>
+            <span class="save-note">自动保存</span>
+          </div>
+          <div class="log-grid">
+            <label>
+              <span>已经真正掌握的三件事</span>
+              <textarea id="masteredLog" rows="5" placeholder="例：能独立画出平衡 pn 结能带图；能解释高频 C-V 的 Cmin；独立算对一次霍尔浓度。"></textarea>
+            </label>
+            <label>
+              <span>下周只修补的一件事</span>
+              <textarea id="repairLog" rows="5" placeholder="例：所有 pn 结计算先统一 cm 制，再代入公式。"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="surface milestone-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">阶段门槛</p>
+              <h2>达到这些标准才进入下一阶段</h2>
+            </div>
+          </div>
+          <div class="milestone-list">
+            <div><span>第 12 周</span><p>闭卷写出 1—6 章主公式及条件；能画四温区、μ-T、ρ-T 基本图。</p></div>
+            <div><span>第 24 周</span><p>能完整算一次 pn 结与 MIS；能解释肖特基、欧姆接触和异质结的物理差异。</p></div>
+            <div><span>第 38 周</span><p>完成 47 条术语、45 道简答、12 类计算和 8 张图的第一轮闭卷输出。</p></div>
+            <div><span>第 52 周</span><p>模拟卷失分只集中在少量知识点；考前任务转为公式、图像和错题维护。</p></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>资料依据：刘恩科《半导体物理学》第 8 版与本地 899 复习资料。模拟题得分用于发现漏洞，不代表官方难度或录取判断。</p>
+      <button class="text-button danger-text" type="button" id="resetProgress">清空本页进度</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
