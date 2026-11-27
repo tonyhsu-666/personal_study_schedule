@@ -803,7 +803,7 @@
   const DEFAULT_STATE = {
     version: 1,
     startDate: "2026-11-28",
-    examDate: "2027-12-18",
+    examDate: "2028-12-23",
     tasks: {},
     hours: {},
     ratings: {},
@@ -829,6 +829,9 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!saved || saved.version !== 1) return cloneDefaults();
+      if (saved.startDate === "2026-11-28" && saved.examDate === "2027-12-18") {
+        saved.examDate = "2028-12-23";
+      }
       return {
         ...cloneDefaults(),
         ...saved,
@@ -1015,6 +1018,18 @@
     return Math.ceil((exam - startOfToday()) / DAY_MS);
   }
 
+  function examYear() {
+    const exam = parseDate(state.examDate);
+    return exam ? exam.getFullYear() + 1 : null;
+  }
+
+  function renderHeroCountdown() {
+    const days = examDaysRemaining();
+    const node = document.getElementById("countdownDays");
+    if (!node) return;
+    node.textContent = days === null ? "—" : String(Math.max(0, days));
+  }
+
   function dailyPlanForWeek(week) {
     const phase = phaseForWeek(week.week);
     const dailyMinutes = Math.round((phase.hoursNumber * 60) / 7 / 5) * 5;
@@ -1059,6 +1074,7 @@
   }
 
   function renderMetrics() {
+    renderHeroCountdown();
     const allDone = totalAllDone();
     const allTotal = totalAllTasks();
     const overallPercent = allTotal ? Math.round((allDone / allTotal) * 100) : 0;
@@ -1091,10 +1107,10 @@
         primary: false
       },
       {
-        label: "距预计考试",
+        label: examYear() ? `距 ${examYear()} 初试` : "距预计初试",
         value: examDays === null ? "—" : Math.max(0, examDays),
         unit: examDays === null ? "" : "天",
-        note: examDays !== null && examDays < 0 ? "考试日期已经过去" : "日期可在页首调整",
+        note: examDays !== null && examDays < 0 ? "考试日期已经过去" : "大二提前准备 · 日期可调整",
         primary: false
       }
     ];
