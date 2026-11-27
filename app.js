@@ -58,7 +58,7 @@
       week: 1,
       phase: "p1",
       title: "建立课程地图与起始诊断",
-      objective: "先看全书的因果链，再用四道代表题确定当前起点，避免从第一页盲目抄书。",
+      objective: "先浏览全书目录，再用四道代表题确定起点。先从薄弱处开始，不必逐页抄写。",
       tasks: [
         ["concept", "通读主讲义目录，用自己的话写出全书四个核心问题。"],
         ["formula", "建立符号、单位和常数表：k₀T、q、ε₀、Si 的 εr、ni、Eg。"],
@@ -660,7 +660,7 @@
       title: "最后一次模拟与错题清单",
       objective: "检验最终状态；模拟后只修正会影响得分的习惯性错误。",
       tasks: [
-        ["concept", "模拟前闭卷复述半导体物理完整因果链。"],
+        ["concept", "模拟前闭卷复述全书主线与各章连接。"],
         ["formula", "默写 pn 结、MIS、霍尔三张高频公式卡。"],
         ["practice", "完成最后一次 180 分钟模拟。"],
         ["output", "停止新增题目，把错题压缩到不超过 20 个反复出错点。"]
@@ -797,6 +797,8 @@
   ];
 
   const WEEK_REASONS = ["概念混淆", "公式条件", "符号方向", "单位换算", "画图遗漏", "运算错误"];
+
+  const WEEKDAY_NAMES = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
 
   const DEFAULT_STATE = {
     version: 1,
@@ -1013,6 +1015,49 @@
     return Math.ceil((exam - startOfToday()) / DAY_MS);
   }
 
+  function dailyPlanForWeek(week) {
+    const phase = phaseForWeek(week.week);
+    const dailyMinutes = Math.round((phase.hoursNumber * 60) / 7 / 5) * 5;
+    const minutesLabel = `约 ${dailyMinutes} 分钟`;
+    return [
+      {
+        day: WEEKDAY_NAMES[0],
+        focus: "概念",
+        text: week.tasks[0][1]
+      },
+      {
+        day: WEEKDAY_NAMES[1],
+        focus: "推导",
+        text: `${week.tasks[1][1]}；把公式条件写成单独一行。`
+      },
+      {
+        day: WEEKDAY_NAMES[2],
+        focus: "计算",
+        text: `${week.tasks[2][1]}；先判题型，再统一单位。`
+      },
+      {
+        day: WEEKDAY_NAMES[3],
+        focus: "课后题",
+        text: "完成教材对应小节基础题；错题只记错因和正确判据。"
+      },
+      {
+        day: WEEKDAY_NAMES[4],
+        focus: "整理",
+        text: `${week.tasks[3][1]}；任选一处向自己口头讲清楚。`
+      },
+      {
+        day: WEEKDAY_NAMES[5],
+        focus: "周测",
+        text: `闭卷完成本周测试与相关图、简答，记录做题时间和空白题。`
+      },
+      {
+        day: WEEKDAY_NAMES[6],
+        focus: "复盘",
+        text: "重做本周错题，更新章节清单；只给下周留一个优先修补项。"
+      }
+    ].map((item) => ({ ...item, minutes: minutesLabel }));
+  }
+
   function renderMetrics() {
     const allDone = totalAllDone();
     const allTotal = totalAllTasks();
@@ -1025,7 +1070,7 @@
     const examDays = examDaysRemaining();
     const metrics = [
       {
-        label: "总体任务完成",
+        label: "任务完成",
         value: overallPercent,
         unit: "%",
         note: `${allDone} / ${allTotal} 项已勾选`,
@@ -1057,7 +1102,7 @@
     document.getElementById("metrics").innerHTML = metrics
       .map(
         (metric) => `
-          <article class="metric-card${metric.primary ? " primary" : ""}">
+      <article class="metric-card${metric.primary ? " primary" : ""}">
             <p class="metric-label">${escapeHTML(metric.label)}</p>
             <p class="metric-value">${escapeHTML(metric.value)}<span class="metric-unit">${escapeHTML(metric.unit)}</span></p>
             <p class="metric-note">${escapeHTML(metric.note)}</p>
@@ -1077,11 +1122,13 @@
     const objective = document.getElementById("currentObjective");
     const nextAction = document.getElementById("nextAction");
     const facts = document.getElementById("currentWeekFacts");
+    const daily = document.getElementById("currentDailyPlan");
 
     if (!week) {
       title.textContent = "52 周学习计划已经结束";
       status.textContent = "维护阶段";
       objective.textContent = "继续用公式、核心图和错题维持手感，等待考试日期。";
+      daily.innerHTML = "";
     } else if (now < start) {
       title.textContent = `第 1 周 · ${week.title}`;
       status.textContent = "即将开始";
@@ -1093,12 +1140,34 @@
     }
 
     const activeWeek = week || WEEKS[WEEKS.length - 1];
+    if (activeWeek) {
+      const dailyItems = dailyPlanForWeek(activeWeek);
+      daily.innerHTML = `
+        <div class="daily-plan-title">
+          <strong>本周七日安排</strong>
+          <span>${phaseForWeek(activeWeek.week).hours} · 每日 ${dailyItems[0].minutes}</span>
+        </div>
+        <div class="daily-plan-list">
+          ${dailyItems
+            .map(
+              (item) => `
+                <div class="daily-plan-item">
+                  <span>${item.day}</span>
+                  <strong>${item.focus}</strong>
+                  <small>${escapeHTML(item.text)}</small>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
     const nextTaskIndex = activeWeek.tasks.findIndex((_, index) => !completed(state.tasks, taskId(activeWeek.week, index)));
     if (nextTaskIndex >= 0) {
       const [type, text] = activeWeek.tasks[nextTaskIndex];
       nextAction.innerHTML = `<strong>下一项 · ${typeLabel(type)}</strong><span>${escapeHTML(text)}</span>`;
     } else {
-      nextAction.innerHTML = `<strong>本周已闭环</strong><span>进入章节掌握度和复盘页，检查是否留下闭卷证据。</span>`;
+      nextAction.innerHTML = `<strong>本周任务已完成</strong><span>到章节清单检查遗漏，周末只保留一个下周修补项。</span>`;
     }
 
     if (activeWeek) {
@@ -1183,6 +1252,7 @@
         const hours = state.hours[week.week] ?? "";
         const rating = state.ratings[week.week] ?? "";
         const note = state.notes[week.week] ?? "";
+        const dailyPlan = dailyPlanForWeek(week);
         return `
           <details class="week-card" data-week-card="${week.week}"${open}>
             <summary class="week-summary-row">
@@ -1202,6 +1272,22 @@
             </summary>
             <div class="week-body">
               <p class="objective-line">${escapeHTML(week.objective)}</p>
+              <div>
+                <p class="section-subtitle">本周安排 · ${phase.hours} · 每日 ${dailyPlan[0].minutes}</p>
+                <div class="week-days">
+                  ${dailyPlan
+                    .map(
+                      (item) => `
+                        <div class="week-day-row">
+                          <span>${item.day}</span>
+                          <span>${item.focus}</span>
+                          <p>${escapeHTML(item.text)}</p>
+                        </div>
+                      `
+                    )
+                    .join("")}
+                </div>
+              </div>
               <div class="task-list">
                 ${week.tasks
                   .map(([type, text], index) => {

@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="上海大学 899 半导体物理一年学习计划与进度仪表盘">
-  <title>899 半导体物理 · 一年学习仪表盘</title>
+  <meta name="description" content="上海大学 899 半导体物理一年学习计划与进度记录">
+  <title>899 半导体物理 · 学习台账</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="page-shell">
     <header class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">上海大学 899 · 52 周学习系统</p>
-        <h1>把半导体物理学成一条完整的因果链</h1>
-        <p class="hero-lead">每周只追踪四件事：能否解释、能否推导、能否画图、能否做题。日期和进度均保存在当前浏览器。</p>
+        <p class="eyebrow">上海大学 899 / 52 周计划</p>
+        <h1>半导体物理学习台账</h1>
+        <p class="hero-lead">按周安排章节、公式、习题和复盘，记录实际投入。学习进度保存在当前浏览器。</p>
       </div>
       <div class="date-controls" aria-label="计划日期设置">
         <label>
@@ -28,10 +28,10 @@
     </header>
 
     <nav class="tabs" role="tablist" aria-label="学习仪表盘页面">
-      <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview" data-panel="overview">总览</button>
-      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-weeks" id="tab-weeks" data-panel="weeks">52 周计划</button>
-      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-chapters" id="tab-chapters" data-panel="chapters">章节掌握度</button>
-      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-review" id="tab-review" data-panel="review">复盘工作台</button>
+      <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview" data-panel="overview">本周</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-weeks" id="tab-weeks" data-panel="weeks">全年周表</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-chapters" id="tab-chapters" data-panel="chapters">章节清单</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-review" id="tab-review" data-panel="review">复盘记录</button>
     </nav>
 
     <main>
@@ -42,12 +42,13 @@
           <section class="surface current-card">
             <div class="section-heading">
               <div>
-                <p class="eyebrow">现在做什么</p>
+                <p class="eyebrow">当前进度</p>
                 <h2 id="currentWeekTitle">载入中</h2>
               </div>
               <span class="status-chip" id="currentWeekStatus">—</span>
             </div>
             <p class="current-objective" id="currentObjective"></p>
+            <div class="daily-plan" id="currentDailyPlan"></div>
             <div class="next-action" id="nextAction"></div>
             <dl class="week-facts" id="currentWeekFacts"></dl>
           </section>
@@ -55,8 +56,8 @@
           <section class="surface rhythm-card">
             <div class="section-heading">
               <div>
-                <p class="eyebrow">默认周节奏</p>
-                <h2>一周如何闭环</h2>
+                <p class="eyebrow">执行方法</p>
+                <h2>每周怎么安排</h2>
               </div>
             </div>
             <ol class="week-rhythm">
@@ -72,7 +73,7 @@
         <section class="surface">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">全年路线</p>
+              <p class="eyebrow">阶段对照</p>
               <h2>计划进度与实际完成</h2>
             </div>
             <p class="section-note">计划进度按日期计算，实际完成按任务勾选计算。</p>
@@ -83,8 +84,8 @@
         <section class="surface">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">课程骨架</p>
-              <h2>知识依赖路线</h2>
+              <p class="eyebrow">章节关系</p>
+              <h2>先学什么，后学什么</h2>
             </div>
           </div>
           <div class="knowledge-path" aria-label="899 半导体物理知识依赖路线">
@@ -103,8 +104,8 @@
         <section class="surface buffer-card">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">考前缓冲</p>
-              <h2>最后 21 天只做四类动作</h2>
+              <p class="eyebrow">考前安排</p>
+              <h2>最后三周只维护四类材料</h2>
             </div>
           </div>
           <div class="buffer-grid">
@@ -119,8 +120,8 @@
       <section class="tab-panel" id="panel-weeks" role="tabpanel" aria-labelledby="tab-weeks" hidden>
         <div class="section-heading wide-heading">
           <div>
-            <p class="eyebrow">每周执行表</p>
-            <h2>勾选任务，记录实际学时与自评</h2>
+            <p class="eyebrow">全年安排</p>
+            <h2>52 周任务与七日执行表</h2>
           </div>
           <div class="legend" aria-label="任务类别说明">
             <span class="type-dot concept"></span>概念
@@ -140,8 +141,8 @@
       <section class="tab-panel" id="panel-chapters" role="tabpanel" aria-labelledby="tab-chapters" hidden>
         <div class="section-heading wide-heading">
           <div>
-            <p class="eyebrow">13 章掌握度</p>
-            <h2>每章必须留下四种证据</h2>
+            <p class="eyebrow">13 章检查表</p>
+            <h2>概念、公式、图像、练习</h2>
           </div>
           <p class="section-note">掌握度来自勾选：概念复述、公式条件、核心图、闭卷练习。</p>
         </div>
@@ -150,7 +151,7 @@
         <section class="surface drawing-section">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">固定输出</p>
+              <p class="eyebrow">绘图清单</p>
               <h2>八张必画图</h2>
             </div>
             <span class="status-chip" id="drawingProgress">0 / 8</span>
@@ -162,8 +163,8 @@
       <section class="tab-panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
         <div class="section-heading wide-heading">
           <div>
-            <p class="eyebrow">每周复盘</p>
-            <h2>不记录感受，只记录证据</h2>
+            <p class="eyebrow">学习记录</p>
+            <h2>每周复盘与错因整理</h2>
           </div>
           <p class="section-note" id="reviewProgress"></p>
         </div>
@@ -173,7 +174,7 @@
             <div class="section-heading">
               <div>
                 <p class="eyebrow">输出检查</p>
-                <h2>每周固定交付物</h2>
+                <h2>本周完成清单</h2>
               </div>
             </div>
             <div class="checklist-stack" id="reviewChecklist"></div>
@@ -183,7 +184,7 @@
             <div class="section-heading">
               <div>
                 <p class="eyebrow">错因分类</p>
-                <h2>本周最需要修补什么</h2>
+                <h2>本周失分原因</h2>
               </div>
             </div>
             <fieldset class="reason-group" id="reasonGroup">
@@ -202,7 +203,7 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">长期日志</p>
-              <h2>本周结论与下周动作</h2>
+              <h2>本周记录</h2>
             </div>
             <span class="save-note">自动保存</span>
           </div>
@@ -221,8 +222,8 @@
         <section class="surface milestone-card">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">阶段门槛</p>
-              <h2>达到这些标准才进入下一阶段</h2>
+              <p class="eyebrow">阶段验收</p>
+              <h2>阶段检查标准</h2>
             </div>
           </div>
           <div class="milestone-list">
