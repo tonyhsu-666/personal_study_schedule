@@ -1524,6 +1524,62 @@
     });
   }
 
+  function bindProgressBackup() {
+    document.getElementById("exportProgress").addEventListener("click", () => {
+      const exportedAt = new Date();
+      const payload = {
+        exportedAt: exportedAt.toISOString(),
+        app: "shu899-study-dashboard",
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      const date = `${exportedAt.getFullYear()}-${String(exportedAt.getMonth() + 1).padStart(2, "0")}-${String(exportedAt.getDate()).padStart(2, "0")}`;
+      anchor.href = url;
+      anchor.download = `899-study-progress-${date}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importProgress").addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const payload = JSON.parse(await file.text());
+        const imported = payload?.data || payload;
+        if (!imported || imported.version !== 1) throw new Error("Unsupported progress file");
+        const confirmed = window.confirm("导入会覆盖当前浏览器中的全部学习进度。是否继续？");
+        if (!confirmed) return;
+        state = {
+          ...cloneDefaults(),
+          ...imported,
+          tasks: { ...(imported.tasks || {}) },
+          hours: { ...(imported.hours || {}) },
+          ratings: { ...(imported.ratings || {}) },
+          notes: { ...(imported.notes || {}) },
+          chapterTasks: { ...(imported.chapterTasks || {}) },
+          drawingTasks: { ...(imported.drawingTasks || {}) },
+          reviewTasks: { ...(imported.reviewTasks || {}) },
+          reasons: { ...(imported.reasons || {}) },
+          logs: { ...cloneDefaults().logs, ...(imported.logs || {}) }
+        };
+        saveState();
+        document.getElementById("startDate").value = state.startDate;
+        document.getElementById("examDate").value = state.examDate;
+        activeFilter = "all";
+        renderAll();
+        window.alert("进度已导入。");
+      } catch {
+        window.alert("无法导入：请选择由本页面导出的 JSON 进度备份。");
+      } finally {
+        event.target.value = "";
+      }
+    });
+  }
+
   function renderAll() {
     renderMetrics();
     renderOverview();
@@ -1543,6 +1599,7 @@
     bindChapterInteractions();
     bindReviewInteractions();
     bindReset();
+    bindProgressBackup();
     renderAll();
   }
 

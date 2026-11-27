@@ -1109,6 +1109,26 @@ h3 {
   max-width: 82ch;
 }
 
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.import-button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.import-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .danger-text {
   flex: 0 0 auto;
   color: var(--danger);
@@ -1282,6 +1302,10 @@ h3 {
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .footer-actions {
+    justify-content: flex-start;
   }
 
   .checklist-grid,

@@ -237,7 +237,14 @@
 
     <footer class="site-footer">
       <p>资料依据：刘恩科《半导体物理学》第 8 版与本地 899 复习资料。模拟题得分用于发现漏洞，不代表官方难度或录取判断。</p>
-      <button class="text-button danger-text" type="button" id="resetProgress">清空本页进度</button>
+      <div class="footer-actions">
+        <button class="text-button" type="button" id="exportProgress">导出进度备份</button>
+        <label class="text-button import-button">
+          导入进度备份
+          <input id="importProgress" type="file" accept="application/json,.json">
+        </label>
+        <button class="text-button danger-text" type="button" id="resetProgress">清空本页进度</button>
+      </div>
     </footer>
   </div>
 
